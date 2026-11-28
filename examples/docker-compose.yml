@@ -1,0 +1,22 @@
+services:
+  api:
+    image: example/api
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/ready | cat"]
+      interval: 10s
+  worker:
+    image: example/worker
+    healthcheck:
+      test: ["CMD", "ps aux | grep celery"]
+  db:
+    image: postgres:16
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "||", "exit", "1"]
+  cache:
+    image: redis:7
+    healthcheck:
+      test: redis-cli ping || true
+  legacy:
+    image: example/legacy
+    healthcheck:
+      disable: true

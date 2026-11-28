@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probelie"
+version = "0.1.0"
+description = "Find Docker, Compose and Kubernetes health checks and probes that cannot fail"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Rashed Hasan"}]
+requires-python = ">=3.8"
+
+[project.scripts]
+probelie = "probelie.cli:main"
+
+[tool.setuptools]
+packages = ["probelie"]

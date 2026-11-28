@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          image: example/web
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - "ps aux | grep gunicorn"
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "curl -s localhost:8000/ready > /dev/null; exit 0"]
+          startupProbe:
+            exec:
+              command: ["cat", "/tmp/started"]
